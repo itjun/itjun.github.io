@@ -8,6 +8,27 @@
     <title>HTTPS相关名词简介 · itjun / 手记</title>
     <meta name="description" content="日拱一卒，不期速成。这里记录 itjun 的开源项目与技术笔记。">
     <meta name="theme-color" content="#ffffff">
+    <script>
+      (function () {
+        var themePref = localStorage.getItem("itjun-theme");
+        if (themePref !== "light" && themePref !== "dark" && themePref !== "system") themePref = "system";
+        var theme = themePref === "system"
+          ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+          : themePref;
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.setAttribute("data-theme-pref", themePref);
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#0a1410" : "#ffffff");
+
+        var langPref = localStorage.getItem("itjun-lang");
+        if (langPref !== "zh" && langPref !== "en" && langPref !== "system") langPref = "system";
+        var navLang = (navigator.language || navigator.userLanguage || "en").toLowerCase();
+        var lang = langPref === "system" ? (navLang.indexOf("zh") === 0 ? "zh" : "en") : langPref;
+        document.documentElement.setAttribute("data-lang", lang);
+        document.documentElement.setAttribute("data-lang-pref", langPref);
+        document.documentElement.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+      })();
+    </script>
     <link rel="canonical" href="https://itjun.github.io/2017/08/14/HTTPS%E7%9B%B8%E5%85%B3%E5%90%8D%E8%AF%8D%E7%AE%80%E4%BB%8B/">
     <link rel="icon" type="image/png" href="/images/avatar.png">
     <meta property="og:type" content="article">
@@ -19,15 +40,27 @@
     <link rel="stylesheet" href="/css/fieldnotes.css">
   <meta name="generator" content="Hexo 5.4.2"></head>
   <body>
-    <a class="skip-link" href="#main">跳到正文</a>
-    <header class="site-header">
+    <a class="skip-link" href="#main"><span data-i18n-zh>跳到正文</span><span data-i18n-en>Skip to content</span></a>
+    <header class="site-header" data-theme="light">
       <div class="container header-inner">
-        <a class="wordmark" href="/" aria-label="itjun 手记首页">itjun</a>
-        <nav class="site-nav" aria-label="主导航">
-          <a href="/#projects">项目</a>
-          <a href="/archives/">文章</a>
-          <a class="nav-github" href="https://github.com/itjun" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </nav>
+        <a class="wordmark" href="/" aria-label="itjun">itjun</a>
+        <div class="header-actions">
+          <nav class="site-nav" aria-label="Primary">
+            <a href="/#projects"><span data-i18n-zh>项目</span><span data-i18n-en>Projects</span></a>
+            <a href="/archives/"><span data-i18n-zh>文章</span><span data-i18n-en>Notes</span></a>
+            <a class="nav-github" href="https://github.com/itjun" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </nav>
+          <div class="header-tools">
+            <button class="lang-toggle" type="button" data-lang-toggle aria-label="语言：跟随系统，点击切换" title="语言：跟随系统，点击切换">
+              <span class="lang-code lang-code-to-en" aria-hidden="true">EN</span>
+              <span class="lang-code lang-code-to-zh" aria-hidden="true">中</span>
+            </button>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="外观：跟随系统，点击切换浅色或深色" title="外观：跟随系统，点击切换浅色或深色">
+              <span class="theme-icon theme-icon-light" aria-hidden="true"></span>
+              <span class="theme-icon theme-icon-dark" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
       </div>
     </header>
     <main id="main" tabindex="-1">
@@ -52,12 +85,17 @@
 </article>
 
     </main>
-    <footer class="site-footer container">
-      <span>© 2017–2026 itjun</span>
-      <nav aria-label="页脚导航">
-        <a href="https://github.com/itjun" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="/archives/">文章</a>
-      </nav>
-    </footer>
+    
+      <footer class="site-footer container">
+        <span>© 2017–2026 itjun</span>
+        <nav aria-label="Footer">
+          <a href="https://github.com/itjun" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="/archives/"><span data-i18n-zh>文章</span><span data-i18n-en>Notes</span></a>
+        </nav>
+      </footer>
+    
+    <script src="/js/theme.js" defer></script>
+    <script src="/js/lang.js" defer></script>
+    
   </body>
 </html>

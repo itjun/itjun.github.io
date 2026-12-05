@@ -49,11 +49,11 @@
             
             <tag> HTTPS </tag>
             
-            <tag> HTTP </tag>
-            
             <tag> DNS </tag>
             
             <tag> TTL </tag>
+            
+            <tag> HTTP </tag>
             
         </tags>
       
@@ -82,9 +82,9 @@
             
             <tag> SSL </tag>
             
-            <tag> TSL </tag>
-            
             <tag> HTTP </tag>
+            
+            <tag> TSL </tag>
             
         </tags>
       
@@ -235,9 +235,9 @@
     
     
     <entry>
-      <title>映像</title>
-      <link href="/gallery/index.html"/>
-      <url>/gallery/index.html</url>
+      <title>links</title>
+      <link href="/links/index.html"/>
+      <url>/links/index.html</url>
       
         <content type="html"><![CDATA[]]></content>
       
@@ -257,9 +257,9 @@
     
     
     <entry>
-      <title>links</title>
-      <link href="/links/index.html"/>
-      <url>/links/index.html</url>
+      <title>映像</title>
+      <link href="/gallery/index.html"/>
+      <url>/gallery/index.html</url>
       
         <content type="html"><![CDATA[]]></content>
       
